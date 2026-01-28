@@ -1,5 +1,6 @@
 import unittest
 import main
+import math
 # this is making sure unittest is working properly
 
 class TestCalculator(unittest.TestCase):
@@ -30,7 +31,7 @@ class TestCalculator(unittest.TestCase):
     
     def test_squareRoot(self):
         for x in range(100):
-            self.assertEqual(main.sqrt(x^2), x, "failure at" + x)
+            self.assertEqual(main.sqrt(int(x)^2), int(x), "failure at" + x)
         
         
 if __name__ == '__main__':
