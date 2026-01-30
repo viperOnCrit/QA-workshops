@@ -1,20 +1,24 @@
-import math
-def add(A,B):
-    # add extra checks here for correct types
-    return A + B
+# examples of how to call functions
 
-def subtract(A,B):
-    # add checks for correct types
-    return A - B
-def multiply(A,B):
-    # add checks for correct types
-    return A * B
+# valid operators
+operatorChoises = ["add","sub","mult","div","sqrt"]
+operator = input("select the operator to use (add, sub, mult, div, sqrt):\n")
 
-def divide(A,B):
-    # add checks for correct types
-    return A / B
-
-def sqrt(A):
-    return math.sqrt(A)
-
-
+# make sure operator is valid to be used
+if operator in operatorChoises:
+    #operator is valid
+    A = float(input("please input first operator: "))
+    if operator == "sqrt":
+        print("sqrt of " + str(A) +  " is " + str(sqrt(A)))
+    else:
+        B = float(input("please input second operator: "))
+        if operator == "add":
+            print(str(A) + " + " + str(B) +  " = " + str(add(A,B)))
+        if operator == "sub":
+            print(str(A) + " - " + str(B) +  " = " + str(subtract(A,B)))
+        if operator == "mult":
+            print(str(A) + " * " + str(B) +  " = " + str(multiply(A,B)))
+        if operator == "div":
+                    print(str(A) + " / " + str(B) +  " = " + str(divide(A,B)))    
+else:
+    print("invalid operator")
