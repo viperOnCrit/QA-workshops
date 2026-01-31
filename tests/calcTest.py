@@ -36,11 +36,13 @@ class TestCalculator(unittest.TestCase):
             operations.subtract("beans", "toast")
     
     def test_squareRoot(self):
+
         for x in range(100):
             self.assertEqual(operations.sqrt(x**2), x)
         with self.assertRaises(TypeError):
             operations.subtract("beans", "toast")
-        
+        with self.assertRaises(ZeroDivisionError):
+            operations.divide(0)
         
 if __name__ == '__operations__':
     unittest.operations()
