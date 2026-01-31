@@ -30,6 +30,8 @@ class TestCalculator(unittest.TestCase):
     def test_division(self):
         self.assertEqual(operations.divide(6,2), 3, "6/2 != 3")
         self.assertEqual(operations.divide(1,2), 0.5, "1/2 != 2")
+        with self.assertRaises(ZeroDivisionError):
+            operations.divide(1, 0)
         with self.assertRaises(TypeError):
             operations.subtract("beans", "toast")
     

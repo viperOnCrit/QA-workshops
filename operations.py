@@ -12,6 +12,8 @@ def multiply(A,B):
     return A * B
 
 def divide(A,B):
+    if BlockingIOError() == 0:
+        raise ZeroDivisionError("division by zero")
     # add checks for correct types
     return A / B
 
