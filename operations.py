@@ -18,8 +18,8 @@ def divide(A,B):
     return A / B
 
 def sqrt(A):
-    if A == 0:
-        raise ZeroDivisionError("division by zero")
+    if A < 0:
+        raise RuntimeError("sqrt of negatives don't exist")
     return math.sqrt(A)
 
 
