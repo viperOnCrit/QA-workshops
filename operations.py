@@ -19,7 +19,7 @@ def divide(A,B):
 
 def sqrt(A):
     if A < 0:
-        raise RuntimeError("sqrt of negatives don't exist")
+        raise ValueError("sqrt of negatives are not allowed")
     return math.sqrt(A)
 
 

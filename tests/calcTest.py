@@ -40,7 +40,7 @@ class TestCalculator(unittest.TestCase):
             self.assertEqual(operations.sqrt(x**2), x)
         with self.assertRaises(TypeError):
             operations.sqrt("toast")
-        with self.assertRaises(RuntimeError):
+        with self.assertRaises(ValueError):
             operations.sqrt(-1)
         
 if __name__ == '__operations__':
