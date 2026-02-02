@@ -25,7 +25,7 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(operations.multiply(-3,8), -24, "-3*8 != -24")
         self.assertEqual(operations.multiply(1.5,3.5), 5.25, "issue with floats")
         with self.assertRaises(TypeError):
-            operations.subtract("beans", "toast")
+            operations.multiply("beans", "toast")
 
     def test_division(self):
         self.assertEqual(operations.divide(6,2), 3, "6/2 != 3")
@@ -33,14 +33,13 @@ class TestCalculator(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             operations.divide(1, 0)
         with self.assertRaises(TypeError):
-            operations.subtract("beans", "toast")
+            operations.divide("beans", "toast")
     
     def test_squareRoot(self):
-
         for x in range(100):
             self.assertEqual(operations.sqrt(x**2), x)
         with self.assertRaises(TypeError):
-            operations.subtract("beans", "toast")
+            operations.sqrt("toast")
         with self.assertRaises(RuntimeError):
             operations.sqrt(-1)
         
