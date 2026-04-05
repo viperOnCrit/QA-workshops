@@ -42,6 +42,9 @@ def makePrediction():
         [3.4, 2.0, 1.1, 4.8],
     ]
     prediction = knn.predict(X)
+    expected = [1,1]
+    if not np.array_equal(prediction,expected): #checking for prediction being different
+        logObj.warning("prediction is irregular! " + str(prediction))
     print(prediction)
 
 
@@ -100,11 +103,15 @@ def doDeepLearning():
     model.save_weights("cnn.weights.h5")
 
     predictions = model.predict(test_images[:5])
-    if np.argmax(predictions, axis=1) != [7,2,1,0,4,]:  # checking for iregular labels
-        logObj.warning("predictions are iregular!: " + str(np.argmax(predictions, axis=1)))
-    print(np.argmax(predictions, axis=1))  # [7, 2, 1, 0, 4]
-    if test_labels[:5] != [7, 2, 1, 0, 4]:  # checking for iregular labels
-        logObj.warning("labels are iregular!: " + str(np.argmax(predictions, axis=1)))
+    predicted_labels = np.argmax(predictions, axis=1)
+    expected_labels = np.array([7, 2, 1, 0, 4])
+
+    if not np.array_equal(predicted_labels, expected_labels):  # checking for irregular labels
+        logObj.warning("predictions are irregular!: " + str(predicted_labels))
+    print(predicted_labels)  # [7, 2, 1, 0, 4]
+
+    if not np.array_equal(test_labels[:5], expected_labels):  # checking for irregular labels
+        logObj.warning("labels are irregular!: " + str(test_labels[:5]))
     print(test_labels[:5])  # [7, 2, 1, 0, 4]
 
 
@@ -174,7 +181,7 @@ def k_fold_cv_mlp(n_splits):
 
 if __name__ == "__main__":
     logObj = myLogger.giveMeLoggingObject()
-    logObj.info("logger loaded")
+    logObj.info("logger loaded") #verifiying logger is working
     data_frame = readData()
     makePrediction()
     doRegression()
