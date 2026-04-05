@@ -100,16 +100,8 @@ def doDeepLearning():
     model.save_weights("cnn.weights.h5")
 
     predictions = model.predict(test_images[:5])
-    if np.argmax(predictions, axis=1) != [
-        7,
-        2,
-        1,
-        0,
-        4,
-    ]:  # checking for iregular labels
-        logObj.warning(
-            "predictions are iregular!: " + str(np.argmax(predictions, axis=1))
-        )
+    if np.argmax(predictions, axis=1) != [7,2,1,0,4,]:  # checking for iregular labels
+        logObj.warning("predictions are iregular!: " + str(np.argmax(predictions, axis=1)))
     print(np.argmax(predictions, axis=1))  # [7, 2, 1, 0, 4]
     if test_labels[:5] != [7, 2, 1, 0, 4]:  # checking for iregular labels
         logObj.warning("labels are iregular!: " + str(np.argmax(predictions, axis=1)))
@@ -163,9 +155,9 @@ def k_fold_cv_mlp(n_splits):
         fold_score = accuracy_score(y_test, y_pred)
         print(f"Fold test score {fold_score}:")
         if fold_score < 7:  # testing for model tricking
-            logObj.warning("fold " + fold_index + " of the model is running at a unexpected accuracy of " + str(mean_accuracy))
+            logObj.warning("fold " + str(fold_index) + " of the model is running at a unexpected accuracy of " + str(fold_score))
         if fold_score > 1:  # second test for model tricking (should never be possible!)
-            logObj.error("accuracy is above 1!? value:" + mean_accuracy)
+            logObj.error("fold " + str(fold_index) + " accuracy is above 1!? value:" + str(fold_score))
 
         # Append the fold score to the list of scores
         scores.append(fold_score)
