@@ -162,6 +162,10 @@ def k_fold_cv_mlp(n_splits):
         # Calculate the accuracy score for this fold
         fold_score = accuracy_score(y_test, y_pred)
         print(f"Fold test score {fold_score}:")
+        if fold_score < 7:  # testing for model tricking
+            logObj.warning("fold " + fold_index + " of the model is running at a unexpected accuracy of " + str(mean_accuracy))
+        if fold_score > 1:  # second test for model tricking (should never be possible!)
+            logObj.error("accuracy is above 1!? value:" + mean_accuracy)
 
         # Append the fold score to the list of scores
         scores.append(fold_score)
