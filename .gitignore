@@ -2,7 +2,6 @@ tests/__pycache__
 __pycache__/
 .venv
 .nfs*
-*.ipynb
 *.pyc
 .dumbo.json
 .DS_Store
