@@ -4,7 +4,7 @@ Workshop 3 Content
 COMP 5710/6710
 '''
 
-def simpleCalculator(v1, v2, operation):
+def simpleCalculator(v1, v2, operation='+'):
     res = 0 
     if operation=='+':
         res = v1 + v2 
