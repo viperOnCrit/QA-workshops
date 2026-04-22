@@ -1,0 +1,1 @@
+both models outputted very similar results, with the only change being the full model used identify over address. all other factors where the exact same. quantized took significantly less time, due to actually be able to run purely off my GPU.
