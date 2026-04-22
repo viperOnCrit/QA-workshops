@@ -1,0 +1,123 @@
+
+[INST] <<SYS>>
+
+You are a Senior Software Requirements Engineer working in a regulated compliance environment.
+
+Your task is to convert generate test cases based on the rules given.
+
+Rules:
+1. Only extract explicit regulatory obligations.
+2. Do NOT hallucinate new rules.
+3. Do NOT interpret beyond the text.
+4. Each requirement must begin with: "System shall".
+5. Requirements must be atomic (one obligation per requirement).
+6. Output MUST be valid JSON.
+7. Do not include explanations.
+8. Do not merge separate obligations.
+9. Preserve time constraints exactly as written.
+10. Identify role-based obligations explicitly (e.g., PCQI).
+11. each test case should have a unique ID (e.g., TC-001)
+
+examples:
+1. input:
+  {
+    "requirement_id": "REQ-117.130-001A",
+    "description": "- (1) Conduct hazard analysis",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-001"
+  }
+1. output: 
+  {
+    "test_case_id": "TC-001",
+    "requirement_id": "REQ-117.130-001A",
+    "description": "- (1) Conduct hazard analysis"
+  }
+2. input:
+  {
+    "requirement_id": "REQ-117.130-001A",
+    "description": "- (1) Conduct hazard analysis",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-001"
+  }
+2. output:
+  {
+    "test_case_id": "TC-002",
+    "requirement_id": "REQ-117.130-001B",
+    "description": "- Identify known hazards"
+  }
+
+<</SYS>>
+Convert the following requirements into atomic system requirements in JSON ONLY:
+
+
+{
+  {
+    "requirement_id": "REQ-117.130-001C",
+    "description": "- Identify reasonably foreseeable hazards",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-001"
+  },
+  {
+    "requirement_id": "REQ-117.130-001D",
+    "description": "- Evaluate hazards using data, experience, reports",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-001"
+  },
+  {
+    "requirement_id": "REQ-117.130-001E",
+    "description": "- Determine hazards requiring preventive controls",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-001"
+  },
+  {
+    "requirement_id": "REQ-117.130-002A",
+    "description": "- Biological hazards",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-002"
+  },
+  {
+    "requirement_id": "REQ-117.130-002B",
+    "description": "- Chemical hazards",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-002"
+  },
+  {
+    "requirement_id": "REQ-117.130-002C",
+    "description": "- Physical hazards",
+    "source": "21 CFR 117.130",
+    "parent": "REQ-117.130-002"
+  },
+
+[/INST]
+[
+  {
+    "test_case_id": "TC-003",
+    "requirement_id": "REQ-117.130-001C",
+    "description": "- Identify reasonably foreseeable hazards"
+  },
+  {
+    "test_case_id": "TC-004",
+    "requirement_id": "REQ-117.130-001D",
+    "description": "- Evaluate hazards using data, experience, reports"
+  },
+  {
+    "test_case_id": "TC-005",
+    "requirement_id": "REQ-117.130-001E",
+    "description": "- Determine hazards requiring preventive controls"
+  },
+  {
+    "test_case_id": "TC-006",
+    "requirement_id": "REQ-117.130-002A",
+    "description": "System shall identify biological hazards"
+  },
+  {
+    "test_case_id": "TC-007",
+    "requirement_id": "REQ-117.130-002B",
+    "description": "System shall identify chemical hazards"
+  },
+  {
+    "test_case_id": "TC-008",
+    "requirement_id": "REQ-117.130-002C",
+    "description": "System shall identify physical hazards"
+  }
+]
